@@ -398,6 +398,9 @@ type / tests, shell-script validation, and frontend lint (eslint + prettier
 Third-party GitHub Actions are pinned to full commit SHAs; Dependabot
 bumps those SHAs weekly alongside frontend npm and backend pip. Local
 pre-commit is a fast subset (formatters, eslint, prettier, LOC, shell).
+Each CI job runs on the runners whose labels the repository variable
+`CI_RUNS_ON` lists as JSON, and on GitHub's `ubuntu-latest` runners when the
+variable is empty.
 **`deploy.yml`** is
 manual-only (`workflow_dispatch`) and its job is guarded by
 `vars.AWS_ROLE_ARN != ''` **and** `github.ref` being `refs/heads/main` or

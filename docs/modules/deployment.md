@@ -431,6 +431,17 @@ they stay dormant until AWS is configured. `terraform.yml` still runs
 `fmt`/`validate` on `devops/terraform/**` PRs **without** secrets or OIDC;
 credentialed `terraform plan` is manual-only from `main`/`master`.
 
+**CI runners.** Each job of `ci.yml` runs on the runners whose labels the
+repository variable `CI_RUNS_ON` lists as JSON (for example
+`["self-hosted","linux"]`), and on GitHub's `ubuntu-latest` runners when the
+variable is empty. Moving CI to another runner is then a repository setting
+and not a change to the workflow. A runner that GitHub does not host needs
+`sudo` for the `apt-get` step of the backend job and Docker for the
+migrations job; no such runner has run these jobs yet. While the repository
+is public, a runner registered to it also runs the code of pull requests
+from forks, within GitHub's approval setting for them. `deploy.yml` and
+`terraform.yml` always run on GitHub's runners.
+
 **Deploy OIDC hardening.** `deploy.yml` assumes `AWS_ROLE_ARN` only
 when `github.ref` is `refs/heads/main` or `refs/heads/master`, sets OIDC
 `audience: sts.amazonaws.com` and a `role-session-name` of
