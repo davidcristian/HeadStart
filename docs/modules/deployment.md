@@ -439,8 +439,10 @@ and not a change to the workflow. A runner that GitHub does not host needs
 `sudo` for the `apt-get` step of the backend job and Docker for the
 migrations job; no such runner has run these jobs yet. While the repository
 is public, a runner registered to it also runs the code of pull requests
-from forks, within GitHub's approval setting for them. `deploy.yml` and
-`terraform.yml` always run on GitHub's runners.
+from forks, within GitHub's approval setting for them. A run that Dependabot
+starts uses GitHub's runners whatever the variable says, so the code of a new
+dependency version reaches such a runner only after a person merges it.
+`deploy.yml` and `terraform.yml` always run on GitHub's runners.
 
 **Deploy OIDC hardening.** `deploy.yml` assumes `AWS_ROLE_ARN` only
 when `github.ref` is `refs/heads/main` or `refs/heads/master`, sets OIDC
